@@ -1,6 +1,6 @@
 # jarvis-rss on jb-m2-pro
 
-The feed server runs as a user LaunchAgent from `/Users/jasonbenn/code/jarvis-rss`, on `127.0.0.1:3001` only; `tailscale serve` makes it `https://jb-m2-pro.tail908832.ts.net:8450` on the tailnet, and nose's nginx proxies rss.jasonbenn.com there until the Cloudflare tunnel replaces it. The Readwise filters are LaunchAgents on a calendar. `data/` (the ledgers and state) was copied from nose; the taste note is the live vault's `/opt/notes/Fascinations.md`.
+The feed server runs as a user LaunchAgent from `/Users/jasonbenn/code/jarvis-rss`, on `127.0.0.1:3001` only; `tailscale serve` makes it `https://jb-m2-pro.tail908832.ts.net:8450` on the tailnet, and nose's nginx proxies rss.jasonbenn.com there until the Cloudflare tunnel replaces it. The Readwise filters are LaunchAgents on a calendar. All three run under servers-proxy (`~/.claude/m2/servers-proxy`): some feeds are on domains the M2's own NextDNS profile blocks, and the servers profile allows them. `data/` (the ledgers and state) was copied from nose; the taste note is the live vault's `/opt/notes/Fascinations.md`.
 
 | file | what it does |
 |---|---|

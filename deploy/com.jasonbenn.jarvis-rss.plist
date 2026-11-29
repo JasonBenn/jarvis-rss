@@ -12,7 +12,11 @@
     <string>run</string>
     <string>--env-file</string>
     <string>/Users/jasonbenn/code/jarvis-rss/deploy/jarvis-rss-m2.env</string>
+    <string>--env-file</string>
+    <string>/Users/jasonbenn/.claude/m2/servers-proxy/.env.vault</string>
     <string>--</string>
+    <!-- feeds the M2's own DNS blocks (economist.com, foreignaffairs.com…) resolve through NextDNS servers -->
+    <string>/Users/jasonbenn/.claude/m2/servers-proxy/via-proxy</string>
     <string>/Users/jasonbenn/.bun/bin/bun</string>
     <string>run</string>
     <string>src/index.ts</string>
