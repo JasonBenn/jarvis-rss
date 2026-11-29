@@ -5,12 +5,14 @@ import { parseOPML, slugify, findFeedBySlug, feedsToTable } from "./opml";
 import { enrichFeedCached } from "./enricher";
 
 const app = new Hono();
+// The checkout's commit, so a deploy can tell the new process from an old one still holding the port.
+const sha = Bun.spawnSync(["git", "rev-parse", "HEAD"]).stdout.toString().trim();
 
 app.use("*", cors());
 
 // Health check
 app.get("/health", (c) => {
-  return c.json({ status: "ok", timestamp: new Date().toISOString() });
+  return c.json({ status: "ok", sha, timestamp: new Date().toISOString() });
 });
 
 // Archive redirect - handles Readwise's ?__readwiseLocation= query param
@@ -313,4 +315,5 @@ app.get("/", (c) => {
   });
 });
 
-export default app;
+// Loopback only: nginx (rss.jasonbenn.com) and tailscale serve reach it from the host.
+export default { hostname: "127.0.0.1", port: Number(process.env.PORT) || 3000, fetch: app.fetch };

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The feed server on 127.0.0.1:3001; install per deploy/README-m2.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jasonbenn.jarvis-rss</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jasonbenn/.local/bin/cast</string>
+    <string>vault</string>
+    <string>run</string>
+    <string>--env-file</string>
+    <string>/Users/jasonbenn/code/jarvis-rss/deploy/jarvis-rss-m2.env</string>
+    <string>--</string>
+    <string>/Users/jasonbenn/.bun/bin/bun</string>
+    <string>run</string>
+    <string>src/index.ts</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/jasonbenn/code/jarvis-rss</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/jasonbenn/.bun/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <!-- After a reboot the Vault can be unreachable until the network is up: retry calmly. -->
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/jasonbenn/Library/Logs/jarvis-rss.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jasonbenn/Library/Logs/jarvis-rss.log</string>
+</dict>
+</plist>

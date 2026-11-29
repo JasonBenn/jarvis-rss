@@ -1,26 +1,10 @@
-# Deploy via git (push locally, pull on server)
+# Deploy: push main; jb-m2-pro's puller deploys it within a minute (deploy/README-m2.md)
 deploy:
-	git push && ssh nose 'cd /opt/jarvis-rss && git pull && sudo systemctl restart jarvis-rss'
+	git push
 
-# Just restart the service (no code changes)
-restart:
-	ssh nose 'sudo systemctl restart jarvis-rss'
-
-# Pull latest and install dependencies
-install:
-	ssh nose 'cd /opt/jarvis-rss && git pull && bun install'
-
-# View recent logs
-logs:
-	ssh nose 'journalctl -u jarvis-rss -n 50 --no-pager'
-
-# Check service health
+# Check the live server
 health:
-	ssh nose 'curl -s localhost:3001/health'
-
-# SSH to server
-ssh:
-	ssh nose
+	curl -s https://rss.jasonbenn.com/health
 
 # Refresh data/eval-set.jsonl from Reader (reads only) and print counts
 eval-set:
@@ -30,4 +14,4 @@ eval-set:
 eval:
 	bun run src/eval.ts --prompt $(or $(P),baseline) && bun run src/eval.ts --report $(or $(P),baseline)
 
-.PHONY: deploy restart install logs health ssh eval-set eval
+.PHONY: deploy health eval-set eval

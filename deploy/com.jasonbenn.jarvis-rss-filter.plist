@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily at 17:00, the feed filter (CLAUDE.md, Feed filter); install per deploy/README-m2.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jasonbenn.jarvis-rss-filter</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jasonbenn/.local/bin/cast</string>
+    <string>vault</string>
+    <string>run</string>
+    <string>--env-file</string>
+    <string>/Users/jasonbenn/code/jarvis-rss/deploy/jarvis-rss-m2.env</string>
+    <string>--</string>
+    <string>/Users/jasonbenn/.bun/bin/bun</string>
+    <string>run</string>
+    <string>src/filter.ts</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/jasonbenn/code/jarvis-rss</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/jasonbenn/.bun/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- Daily at 17:00, the M2's local time (Pacific), before his evening reading -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>17</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/jasonbenn/Library/Logs/jarvis-rss-filter.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jasonbenn/Library/Logs/jarvis-rss-filter.log</string>
+</dict>
+</plist>
